@@ -120,17 +120,17 @@ This works, but what if you change the requirements for knowing if a person is d
 
 This is why integration tests are seen as "brittle". It's easy to break them with other changes. Integration test are useful and necessary in their own right, but they're more involved to setup and can require more maintenance down the road.
 
-In this example, we don't really care how the program determines if a person is deceased--the rest on `$isDeceased()` does that. And we don't care how the `$excludePerson()` and `$includePerson()` method work. What we really want to know is that this `$addPersonToEmail()` method puts the right people on the right list.
+In this example, we don't really care how the program determines if a person is deceased--the test on `$isDeceased()` does that. And we don't care how the `$excludePerson()` and `$includePerson()` methods work. What we really want to know is that this `$addPersonToEmail()` method puts the right people on the right list.
 
 ## Mocking
-What we need is a way to provide a #fixture" or "stub" for the `$isDeceased()` method without worrying about how that method is implemented. And, we need a way to know if the  `$excludePerson()` or `$includePerson()` methods were called.
+What we need is a way to provide a #fixture" or "stub" for the `$isDeceased()` method without worrying about how that method is implemented. And, we need a way to know that the `$excludePerson()` or `$includePerson()` methods were called for the right people.
 
-OmnisTAP provides a mocking system to do exactly that. Mocking allow you to replace a method so that:
+OmnisTAP provides a feature to do exactly that, called "mocking". Mocking allow you to replace a method so that:
 * You can set its result to any fixture data you want
 * The method's real code isn't run
 * You can test if the method was called the right number of times with the right parameters
 
-At face value, mocking may seem like it requires just as much code that building an integration test. But, OmnisTAP makes mocking quick to write, and it keeps your testing on decision code as true unit tests. This allows you to manage your applications complexity by distilling methods to just the parts that matter, and locking down the correct behavior for each and every method with a unit test.
+At face value, mocking may seem like it requires just as much code that building an integration test. But, OmnisTAP makes mocking quick to write, and it keeps your tests on decision code true unit tests that focus on the decision logic. This allows you to manage your application's complexity by distilling methods to just the parts that matter, and locking down the correct behavior for each and every method with a unit test.
 
 Here is how we might test the `$addPersonToEmail()` method:
 ```omnis
@@ -152,7 +152,7 @@ When `$assertMocks()` is called, OmnisTAP will ensure:
 1. We called `$excludePerson()` once and passed the deceased person to it
 1. We called `$includePerson()` once and passed the alive person to it
 
-At no time will the `$isDeceased()`, `$excludePerson()`, and `$includePerson() actually run. If we later change the implementation of any of these methods, this test on `$addPersonToEmail()` will still pass.
+At no time will the `$isDeceased()`, `$excludePerson()`, and `$includePerson()` methods actually run. If we later change the implementation of any of these methods, this test on `$addPersonToEmail()` will still pass.
 
 ## What's next
 The challenges for Omnis developers to add testing to their applications are three-fold:
