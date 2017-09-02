@@ -1,11 +1,11 @@
 This page provides a brief summary of what unit testing is and why it is important to an Omnis developer. Omnis Studio does not offer a native testing suite, and some Omnis developers may be unfamiliar with the concept of an automated formal test. This page is not meant to explain the complete theory behind software testing, but instead provide a "boots on the ground" run-down on what unit testing means in Omnis Studio and to OmnisTAP.
 
 ## Why test?
-Omnis is known for rapid development, and its runtime debugger is a significant aid to building code quickly. Omnis also allows you to interact with the application as user would from right within the IDE. The allows a developer to debug their code as the write it and immediately perform manual user testing.
+Omnis is known for rapid development, and its runtime debugger is a significant aid to building code quickly. Omnis also allows you to interact with the application as user would from right within the IDE. The allows a developer to debug their code as they write it and immediately perform manual user testing.
 
-This approach to development is indeed rapid, but doesn't provide any lasting, reproducible guarantee the application will continue to operate properly as time goes by and the code base evolves.
+This approach to development is indeed rapid, but it doesn't provide any lasting, reproducible guarantee the application will continue to operate properly as time goes by and the code base evolves.
 
-The unit and integration tests offered by OmnisTAP are code. They can be played back repeatedly to ensure the application still behaves as it should. Not only does this improve the product quality, it provides freedom to the developer to redesign and improve their code while ensuring their application still behaves as it should.
+The unit and integration tests offered by OmnisTAP are code. They can be played back repeatedly to ensure the application still behaves as it should. Not only does this improve the product quality, it provides freedom to the developer to redesign and improve their code while ensuring their application still behaves as it should. Testable code is clean code, and as you add tests to your codebase you'll find it because easier to enhance and less prone to bugs.
 
 ## What is a unit test?
 A unit test describes the behavior of a single method. It provides a method with a specific input, executes the method, and verifies the output of the method is correct. Together, this process is called an "assertion".
@@ -23,7 +23,8 @@ Consider a method to build a compound name for a person given constituent name p
 Do loPerson.$buildFullName(pcTitle,pcFirst,pcMiddle,pcLast) Returns lcFullName
 ```
 Here are a set of inputs for this method and the expected output:
-pcTitle | pcFirst | pcMiddle | pcLast | lcFullName
+
+`pcTitle` | `pcFirst` | `pcMiddle` | `pcLast` | `lcFullName`
 ------- | ------- | -------- | ------ | ----------
 Captain | James | Tiberius | Kirk | Captain James Tiberius Kirk
  | James | Tiberius | Kirk | James Tiberius Kirk
@@ -54,19 +55,19 @@ Unit tests ideally cover three types of methods:
 * Accessor
 * Decision
 
-**Operation** methods "do" an action. The `$buildFullName()` method in the previous example is an operational method. Operation method might also run a SQL query, open a window, or search a list of lines matching some condition.
+**Operation** methods "do" an action. The `$buildFullName()` method in the previous example is an operation method. Operation method might also run a SQL query, open a window, or search a list of lines matching some condition.
 
-**Accessor** methods get or set an attribute of a object. Classic getters and setters are accessor methods, but interrogative methods are also accessors because they "get" the state of a system. For example, a table class method for `$isPersonDeceased()` or `$hasSpouse()` are accessor methods.
+**Accessor** methods get or set an attribute of a object. Classic getters and setters are accessor methods, but interrogative methods are also accessors because they access the state of a system. For example, table class methods for `$isPersonDeceased()` or `$hasSpouse()` are accessor methods.
 
-**Decision** methods use accessors to decide what operations to execute. This is often referred to as "glue code" because it glues together other operations and doesn't run them itself.
+**Decision** methods use accessors to decide what operations to execute. These methods are often referred to as "glue code" because they glues together other operations instead of running the operations directly.
 
 ## Testing accessor methods
 Recall the definition above for a unit test:
-> [A unit test] provides a method with a specific set of input, executes the method, and verifies the output of the method is correct.
+> [A unit test] provides a method with a specific input, executes the method, and verifies the output of the method is correct.
 
-In the `$buildFullName()` example, the input is a set of character values and the output is another character value. When testing operation methods it's common to use variable like this as your input and output, whether they're primitives like strings or more complicated objects like table class-based lists or custom objects.
+In the `$buildFullName()` example, the input is a set of character values and the output is another character value. When testing operation methods it's common to use variable like this as input and output, whether they're primitives like strings or more complicated data like table class-based lists or custom objects.
  
-For accessor methods, however, the test's input and output can be a bit different. The input for an `$isDeceased()` method on a table class might be the values in a row or list. Its output would be a simply boolean. Assume `$isDeceased()` has this code:
+For accessor methods, however, the test's input and output can be a bit different. The input for an `$isDeceased()` method on a table class might be the values in a row or list. Its output would be a simple boolean. Assume `$isDeceased()` has this code:
 ```omnis
 If not(isclear($cinst.death_date))
   Return kTrue
@@ -90,7 +91,7 @@ The subtle but important difference is this test first sets the internal data of
 Note that it's important to set this date in a fashion that's as close to the production code as possible. If a later change to the database renamed `death_date` to `date_deceased`, this code would start failing and expose the need to update `$isDeceased()` to use the new column name.
 
 ## Testing decision methods
-Decision methods, or glue code, require a completely different technique to test them. Remember, a unit test should test a **single method**. Consider a `loMailer.$buildEmailList()` method that flags people for an email blast from your application:
+Decision methods, or glue code, require a completely different technique to test them. Remember, a unit test should test a **single method**. Consider a `loMailer.$addPersonToEmail()` method that flags people for an email blast from your application:
 ```omnis
 If lrPerson.$isDeceased()
   Do $cinst.$excludePerson(lrPerson)
@@ -100,11 +101,26 @@ End if
 ```
 You could create two people records, one with a death date and one without, call this method, then check the excluded person list and included person list to ensure the right people are on the right list. This would be a perfectly valid test, but it would be an __integration__ test.
 
-What if you change the requirements for knowing if a person is deceased? You have to update the unit test on `$isDeceased()` __and__ and the test on `$buildEmailList()`. Plus, you also have to know how `$isDeceased()` determines if a person is deceased to setup the fixtures, and you also need to know how the `$excludePerson()` and `$includePerson()` methods work to test they build their lists correctly.
+Here's how that integration test might look:
+```omnis
+Calculate lrDeceasedPerson.death_date as #D
+Calculate lrAlivePerson.death_date as #NULL
+
+Do llExcludeList.$add().$assignrow(lrDeceasedPerosn)
+Do llIncludeList.$add().$assignrow(lrAlivePerson)
+
+Do loMailer.$addPersonToEmail(lrDeceasedPerson)
+Do loMailer.$addPersonToEmail(lrAlivePerson)
+
+Do ioTAP.$is_list(loMailer.ilExcludeList,llExcludeList,"We add the deceased person to the exclude list")
+Do ioTAP.$is_list(loMailer.ilIncludeList,llIncludeList,"We add the alive person to the include list")
+```
+
+This works, but what if you change the requirements for knowing if a person is deceased? You have to update the unit test on `$isDeceased()` __and__ and the test on `$addPersonToEmail()`. Plus, you also have to know how `$isDeceased()` determines if a person is deceased to setup the fixtures, and you also need to know how the `$excludePerson()` and `$includePerson()` methods work to test they build their lists correctly.
 
 This is why integration tests are seen as "brittle". It's easy to break them with other changes. Integration test are useful and necessary in their own right, but they're more involved to setup and can require more maintenance down the road.
 
-In this example, we don't really care how the program determines if a person is deceased--the rest on `$isDeceased()` does that. And we don't care how the `$excludePerson()` and `$includePerson()` method work. What we really want to know is that this `$buildEmailList()` method puts the right people on the right list.
+In this example, we don't really care how the program determines if a person is deceased--the rest on `$isDeceased()` does that. And we don't care how the `$excludePerson()` and `$includePerson()` method work. What we really want to know is that this `$addPersonToEmail()` method puts the right people on the right list.
 
 ## Mocking
 What we need is a way to provide a #fixture" or "stub" for the `$isDeceased()` method without worrying about how that method is implemented. And, we need a way to know if the  `$excludePerson()` or `$includePerson()` methods were called.
@@ -116,7 +132,7 @@ OmnisTAP provides a mocking system to do exactly that. Mocking allow you to repl
 
 At face value, mocking may seem like it requires just as much code that building an integration test. But, OmnisTAP makes mocking quick to write, and it keeps your testing on decision code as true unit tests. This allows you to manage your applications complexity by distilling methods to just the parts that matter, and locking down the correct behavior for each and every method with a unit test.
 
-Here is how we might test the `$buildEmailList()` method:
+Here is how we might test the `$addPersonToEmail()` method:
 ```omnis
 Do $cinst.$mock($tables.tPerson,lrDeceasedPerson) ;; Get an instance of the person for mocking a deceased person
 Do lrDeceasedPerson.$mock("$isDeceased").$return(kTrue) ;; Set the next call to $isDeceased to return true
@@ -126,8 +142,8 @@ Do $cinst.$mock($tables.tPerson,lrAlivePerson) ;; Get an instance of the person 
 Do lrAlivePerson.$mock("$isDeceased").$return(kFalse) ;; Set the next call to $isDeceased to return false
 Do loMailer.$mock("$includePerson").$expect(lrAlivePerson) ;; Expect we'll add the person to the include list
 
-Do loMailer.$buildEmailList(lrDeceasedPerson) ;; Add the deceased person
-Do loMailer.$buildEmailList(lrAlivePerson) ;; Add the alive person
+Do loMailer.$addPersonToEmail(lrDeceasedPerson) ;; Add the deceased person
+Do loMailer.$addPersonToEmail(lrAlivePerson) ;; Add the alive person
 Do $cinst.$assetMocks()
 ```
 
@@ -136,7 +152,7 @@ When `$assertMocks()` is called, OmnisTAP will ensure:
 1. We called `$excludePerson()` once and passed the deceased person to it
 1. We called `$includePerson()` once and passed the alive person to it
 
-At no time will the `$isDeceased()`, `$excludePerson()`, and `$includePerson() actually run. If we later change the implementation of any of these methods, this test on `$buildEmailList()` will still pass.
+At no time will the `$isDeceased()`, `$excludePerson()`, and `$includePerson() actually run. If we later change the implementation of any of these methods, this test on `$addPersonToEmail()` will still pass.
 
 ## What's next
 The challenges for Omnis developers to add testing to their applications are three-fold:
