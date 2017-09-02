@@ -144,7 +144,7 @@ The challenges for Omnis developers to add testing to their applications are thr
 1. Understanding how to add testing and clean code practices to existing code
 1. Implementing testing as part of a continuous integration process so that no code ships without passing its test
 
-This wiki will attempt to address how to write effective tests. For working with existing code and adopting clean coding practices, check out the resources linked below. Be on the lookout for a guide to setting up continuous integration with OmnisTAP and [OmnisCLI](https://github.com/suransys/omniscli). Remember, the tests are only used if you run them and keep them passing. ;)
+This wiki will attempt to address how to write effective tests. For working with existing code and adopting clean coding practices, check out the resources linked below. Be on the lookout for a guide to setting up continuous integration with OmnisTAP and [OmnisCLI](https://github.com/suransys/omniscli). Remember, the tests are only used if you run them and keep them passing. 😉 
 
 ## Further Reading
 For additional information on automated testing, clean code and how to work with existing, un-tested code, check out:
