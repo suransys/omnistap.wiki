@@ -1,4 +1,4 @@
-This page provides a brief summary of what unit testing is and why it is important to an Omnis developer. Omnis Studio has never offered a native testing suite, and some Omnis developers may be unfamiliar with the concept of a formal test. This page is not meant to explain the complete theory behind software testing, but instead provide a "boots on the ground" run-down on what unit testing means in Omnis Studio and to OmnisTAP.
+This page provides a brief summary of what unit testing is and why it is important to an Omnis developer. Omnis Studio does not offer a native testing suite, and some Omnis developers may be unfamiliar with the concept of an automated formal test. This page is not meant to explain the complete theory behind software testing, but instead provide a "boots on the ground" run-down on what unit testing means in Omnis Studio and to OmnisTAP.
 
 ## Why test?
 Omnis is known for rapid development, and its runtime debugger is a significant aid to building code quickly. Omnis also allows you to interact with the application as user would from right within the IDE. The allows a developer to debug their code as the write it and immediately perform manual user testing.
@@ -137,6 +137,14 @@ When `$assertMocks()` is called, OmnisTAP will ensure:
 1. We called `$includePerson()` once and passed the alive person to it
 
 At no time will the `$isDeceased()`, `$excludePerson()`, and `$includePerson() actually run. If we later change the implementation of any of these methods, this test on `$buildEmailList()` will still pass.
+
+## What's next
+The challenges for Omnis developers to add testing to their applications are three-fold:
+1. Understanding how to write effective tests
+1. Understanding how to add testing and clean code practices to existing code
+1. Implementing testing as part of a continuous integration process so that no code ships without passing its test
+
+This wiki will attempt to address how to write effective tests. For working with existing code and adopting clean coding practices, check out the resources linked below. Be on the lookout for a guide to setting up continuous integration with OmnisTAP and [OmnisCLI](https://github.com/suransys/omniscli). Remember, the tests are only used if you run them and keep them passing. ;)
 
 ## Further Reading
 For additional information on automated testing, clean code and how to work with existing, un-tested code, check out:
