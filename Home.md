@@ -4,3 +4,4 @@ Welcome to OmnisTAP, a unit-testing framework for [Omnis Studio](http://www.omni
 * [Unit Testing Overview for Omnis Developers](https://github.com/suransys/omnistap/wiki/Unit-testing-overview-for-Omnis-developers)
 * [Test Classes and Methods](https://github.com/suransys/omnistap/wiki/Test-Classes-and-Methods)
 * [Assertions](https://github.com/suransys/omnistap/wiki/Assertions)
+* [Mocking](https://github.com/suransys/omnistap/wiki/Mocking)
