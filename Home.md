@@ -7,3 +7,4 @@ Welcome to OmnisTAP, a unit-testing framework for [Omnis Studio](http://www.omni
 * [Assertions](https://github.com/suransys/omnistap/wiki/Assertions)
 * [Mocking](https://github.com/suransys/omnistap/wiki/Mocking)
 * [Customizing OmnisTAP](https://github.com/suransys/omnistap/wiki/Customizing-Omnis-TAP)
+* [Running OmnisTAP from the command line](https://github.com/suransys/omnistap/wiki/Running-OmnisTAP-from-the-command-line)
