@@ -1,3 +1,42 @@
+
+
+<!-- toc -->
+
+- [Overview](#overview)
+- [Example](#example)
+  * [Sample `ogGreeter` object](#sample-oggreeter-object)
+  * [OmnisTAP for `ogGreeter` using mocking](#omnistap-for-oggreeter-using-mocking)
+  * [TAP output for the sample tests](#tap-output-for-the-sample-tests)
+  * [Example](#example-1)
+- [Getting a mocked object instead of an object reference](#getting-a-mocked-object-instead-of-an-object-reference)
+  * [Example](#example-2)
+- [Mocking a task variable](#mocking-a-task-variable)
+  * [Example](#example-3)
+- [Mocking a method](#mocking-a-method)
+  * [Example](#example-4)
+- [Mocking a method on a window object](#mocking-a-method-on-a-window-object)
+  * [Example](#example-5)
+- [Expecting parameters](#expecting-parameters)
+  * [Example](#example-6)
+- [Returning data](#returning-data)
+  * [Return Types](#return-types)
+  * [Example](#example-7)
+- [Field references](#field-references)
+- [Call count](#call-count)
+  * [Example](#example-8)
+- [Specific calls](#specific-calls)
+  * [Example](#example-9)
+- [Copying calls](#copying-calls)
+  * [Example](#example-10)
+  * [Example](#example-11)
+- [Adding context](#adding-context)
+  * [Example](#example-12)
+  * [Example](#example-13)
+- [Resetting the mock](#resetting-the-mock)
+  * [Example](#example-14)
+
+<!-- tocstop -->
+
 ## Overview
 OmnisTAP has an integrated mocking tool, designed make creating [Mock Objects](https://en.wikipedia.org/wiki/Mock_object) easy. It supports:
 

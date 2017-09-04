@@ -1,3 +1,21 @@
+
+
+<!-- toc -->
+
+- [Overview](#overview)
+- [Basic](#basic)
+- [Messages](#messages)
+- [Equality](#equality)
+- [Inequality](#inequality)
+- [Matching](#matching)
+- [Clear and null](#clear-and-null)
+- [File system](#file-system)
+- [Class introspection](#class-introspection)
+- [Xcomps](#xcomps)
+
+<!-- tocstop -->
+
+## Overview
 Generate TAP output by running assertions in your tests. OmnisTAP offers a variety of assertions that ultimately call `$pass()` or `$fail()`. However, using specific assertions can save code in your tests and improve readability.
 
 Every assertion allows for a description, noted as `pcDescription` in the list below. Use this description to provide an explanation for what it is the assertion covers.
