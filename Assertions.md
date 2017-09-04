@@ -47,10 +47,10 @@ Every assertion allows for a description, noted as `pcDescription` in the list b
 * `ioTAP.$isnotnegative(pnHave,pcDescription)` generates `ok` when `pnHave` is greater than or equal to 0
 
 ## Clear and null
-* `ioTAP.$isclear(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference is clear using `isclear()`
-* `ioTAP.$isnotclear(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference is not clear using `isclear()`
-* `ioTAP.$isnull(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference is null using `isnull()`
-* `ioTAP.$isnotnull(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference is not null using `isnull()` 
+* `ioTAP.$isclear(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference, is clear using `isclear()`
+* `ioTAP.$isnotclear(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference, is not clear using `isclear()`
+* `ioTAP.$isnull(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference, is null using `isnull()`
+* `ioTAP.$isnotnull(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference, is not null using `isnull()` 
 
 ## Class introspection
 * `ioTAP.$hasclass(pcLibraryName,pcClassName,pcDescription)` generates `ok` when there is a class named `pcClassName` in the library named `pcLibraryName`
