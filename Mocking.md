@@ -10,6 +10,8 @@ OmnisTAP has an integrated mocking tool, designed make creating [Mock Objects](
 
 ## Example
 Consider this example object. `$greet` returns a greeting message to a person based on their relationship to you.
+
+### Sample `ogGreeter` object
 ```
 ogGreeter {
 	$greet(pcName,pcRelationship) {
@@ -31,7 +33,8 @@ ogGreeter {
 ```
 
 A unit test using mocking would look like this:
-```
+
+### OmnisTAP for `ogGreeter` using mocking
 Do $cinst.$mock($objects.ogGreeter) Returns lorGreeter
 
 Do $cinst.$when("greeting different people")
@@ -64,6 +67,8 @@ Do lorGreeter.$assert()
 ```
 
 Test output looks like this:
+
+### TAP output for the sample tests
 ```
 1..13
 # When greeting different people
@@ -100,6 +105,8 @@ $cinst.$mock([item reference to a table class to mock],[field reference to a row
 This syntax is necessary to avoid copying a mocked instance to a new instance. OmnisTAP can instantiate the mocked class directly into the passed variable.
 
 The mocked instance will be automatically destroyed at the end of the test.
+
+### Example
 ```
 Do $cinst.$mock($objects.ogGreeter) Returns lorGreeter
 ```
@@ -111,12 +118,16 @@ Do $cinst.$mock($objects.ogGreeter).$new() Returns loGreeter
 ```
 
 Use this object exactly as you would the object instance. This is particularly handy for mocking utility objects.
+
+### Example
 ```
 Do $cinst.$mock($objects.ogTextUtils).$new() Returns uoText
 ```
 
 ## Mocking a task variable
 When needing to mock out a task variable such as toDatabaseServers, these are global variables shared amongst classes. So even if you need to access it from a mocked object/item reference, it would still need to be done in the current instance. Storing a variable automatically replaces it with a mock. You can also store primitives like booleans, numbers, or strings.
+
+### Example
 ```
 Do $cinst.$store(toDatabaseServers) 
 Do toDatabaseServers.$mock("Your method").$expect/return([Your variables])
@@ -128,7 +139,9 @@ The mocked object has a `$mock()` method that mock a specific method.
 Do [mocked instance].$mock("[method name]")
 ```
 
-Omit the parentheses when mocking a method name. Normally the custom is to always add parentheses to a method, but the mocker needs the *name* of the method, not an invocation of it.
+**Note:** Omit the parentheses when mocking a method name. Normally the custom is to always add parentheses to a method, but the mocker needs the *name* of the method, not an invocation of it.
+
+### Example
 ```
 Do lorGreeter.$mock("$_greetFriend")
 ```
@@ -142,15 +155,17 @@ When mocking a window, you can mock a method that resides on an object. This can
 ```
 Do [mocked instance].$mock("$objs.[objectname].[method name]")
 ```
+
+### Example
 ```
 Do lirWindows.$mock("$objs.efDate.$redraw").$callcount(1).$because("we need to redraw the date after updating it")
 ```
 
 It may be necessary to add the method dynamically before you can mock it. This is common with sub-windows that you are dynamically calculating their `$classname` in the `$construct`. If the method requires parameters this is a shortcut to have those be the same as the method you are needing to mock.
 ```
-;First dynamically add the method to your mocked class
+; First dynamically add the method to your mocked class
 Do iirLoanPayment_1LoanPayment.$objs.ppTop.$objs.ppChurch.$objs.swChurch.$methods.$add("$setFilter") Returns lirMockMethod
-;Next copy the method to be like the original method you are mocking
+; Next copy the method to be like the original method you are mocking
 Calculate lirMockMethod as $windows.we_Church.$methods.//$setFilter//
 ```
 
@@ -174,6 +189,8 @@ You **must** call `$expect()` immediately after calling `$mock()` on the meth
 This expectation will be verified by calling `$assert()` after testing the method that calls the mocked method. See below for information on asserting the mock method.
 
 You can call `$expect()` multiple times for methods that will be invoked more than once during a test. By default the mock will expect calls in the order that you call `$expect()`, although this can be overridden using `$call()`. See below for more information.
+
+### Example
 ```
 Do lorGreeter.$mock("$_greetFriend").$expect("Maid Marian","Formal")
 ```
@@ -199,6 +216,8 @@ Do [mocked instance].$mock("[method name]").$return[_optional type]()
 Like `$expect()`, you must call `$return()` immediately after calling `$mock()` on a method. This lets the mock object know for which method you want the return.
 
 You can chain a `$return()` to an `$expect()` to return a specific value when a specific set of parameters is passed in. Or, you can simple call `$return()` directly on the mocked method to ignore parameters and just set the return value. Subsequent calls to `$return()` will override the return value for the current call, or you can use `$call()` to specific a call number for the `$return`.
+
+### Example
 ```
 Do lorGreeter.$mock("$_nod").$return_char("'Sup.")
 ```
@@ -240,6 +259,8 @@ Do [mocked instance].$mock("[method name]").$callcount([number of expected calls
 ```
 
 Using `$callcount(0)` is an explicit way to say you *don't* expect a method to be called.
+
+### Example
 ```
 Do lorGreeter.$mock("$goodbye").$callcount(0)
 ```
@@ -249,12 +270,19 @@ For `$expect()` and `$return()` you can specify the call to the method that yo
 ```
 Do [mocked instance].$mock("[method name]").$call([method call number]).[$expect()|$return()]
 ```
+
+### Example
 ```
 Do lorGreeter.$mock("$_nod").$call(2).$return_char("Hey.")
 ```
 
 ## Copying calls
 You can copy an expected call and its return to another call. This provides a convenient way to mock repeated calls to a method, or to copy all expectations but vary the return on one call.
+```
+Do [mocked instance].$mock("[method name]").$call([destination method call number]).$copy([source method call number])
+```
+
+### Example
 ```
 Do lorGreeter.$mock("$_nod").$expect("person").$return_char("Hey.")
 Do lorGreeter.$mock("$_nod").$call(2).$copy(1).$return_char("Sup.")
@@ -266,6 +294,8 @@ Mocking makes it clear *what* you expect the code to do. But you can also note 
 ```
 Do [mocked instance].$mock("[method name"]).[$expect()|$callcount()].$because("reason")
 ```
+
+### Example
 ```
 Do lorGreeter.$mock("$_nod").$callcount(1).$because("we nod to people we don't know")
 ```
@@ -277,6 +307,8 @@ While not technically part of the mocking utility, OmnisTAP lets you group relat
 ```
 Do $cinst.$when("context or scenario for the following tests")
 ```
+
+### Example
 ```
 Do $cinst.$when("it's any given Sunday")
 Do lorTV.$mock("$lineup").$expect("football").$because("it's the American way")
@@ -301,6 +333,8 @@ Do $cinst.$assertMocks()
 Calling `$assert()` will test expected parameters and call counts, then output the tests inline with your other assertions.
 
 After asserting the mock was used properly, the mock will reset its expectations allowing you to return expected parameters and calls in subsequent tests.
+
+### Example
 ```
 Do lorGreeter.$mock("$_isFriendly").$return(kFalse)
 Do lorGreeter.$mock("$_greetFriendly).$callcount(0)
@@ -321,6 +355,8 @@ Subsequent calls to the mocked object will return the same mocked values, and th
 Do [mocked instance].$reset()
 Do [mocked instance].$mock("[method name]").$reset()
 ```
+
+### Example
 ```
 Do $cinst.$when("it's any given Sunday")
 Do lorTV.$mock("$lineup").$expect("football").$because("it's the American way")
