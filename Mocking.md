@@ -35,6 +35,7 @@ ogGreeter {
 A unit test using mocking would look like this:
 
 ### OmnisTAP for `ogGreeter` using mocking
+```
 Do $cinst.$mock($objects.ogGreeter) Returns lorGreeter
 
 Do $cinst.$when("greeting different people")
