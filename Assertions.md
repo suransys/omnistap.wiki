@@ -52,6 +52,10 @@ Every assertion allows for a description, noted as `pcDescription` in the list b
 * `ioTAP.$isnull(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference, is null using `isnull()`
 * `ioTAP.$isnotnull(pfHave,pcDescription)` generates `ok` when `pfHave`, passed by reference, is not null using `isnull()` 
 
+## File system
+* `ioTAP.$fileexists(pcFilePath,pcDescription)` generates `ok` when a file exists at `pcFilePath`
+* `ioTAP.$filedoesntexist(pcFilePath,pcDescription)` generates `ok` when a file does not exist at `pcFilePath`
+
 ## Class introspection
 * `ioTAP.$hasclass(pcLibraryName,pcClassName,pcDescription)` generates `ok` when there is a class named `pcClassName` in the library named `pcLibraryName`
 * `ioTAP.$hasntclass(pcLibraryName,pcClassName,pcDescription)` generates `ok` when there is not a class named `pcClassName` in the library named `pcLibraryName`
@@ -65,10 +69,6 @@ Every assertion allows for a description, noted as `pcDescription` in the list b
 * `ioTAP.$libnotopen(pcLibraryName,pcDescription)` returns `ok` when there is not a library open named `pcLibraryName`
 * `ioTAP.$hasobj(pcLibraryName,pcClassName,pcObjName,pcDescription)` generates `ok` when there is an entry in the top-level `$objs` group with the name `pcObjName` on the class with the name `pcClassName` in the library with the name `pcLibraryName`
 * `ioTAP.$hasntobj(pcLibraryName,pcClassName,pcObjName,pcDescription)` generates `ok` when there is not an entry in the top-level `$objs` group with the name `pcObjName` on the class with the name `pcClassName` in the library with the name `pcLibraryName`
-
-## File system
-* `ioTAP.$fileexists(pcFilePath,pcDescription)` generates `ok` when a file exists at `pcFilePath`
-* `ioTAP.$filedoesntexist(pcFilePath,pcDescription)` generates `ok` when a file does not exist at `pcFilePath`
 
 ## Xcomps
 * `ioTAP.$xcompexists(pcXcompName,pcDescription)` generates `ok` when there is a xcomp loaded with the name `pcXcompName`
