@@ -1,6 +1,6 @@
 ## Test classes
 ### Naming
-OmnisTAP tests are stored in object classes that subclass `omnistap.ogTAPSuper`. Test classes are named with an underscore followed by the name of the class they test. For example, the test class for `wLogin` is `_wLogin`.
+OmnisTAP tests are stored in object classes that subclass `omnistap.ogTAPSuper`. Test classes are usually named with an underscore followed by the name of the class they test. For example, the test class for `wLogin` is `_wLogin`.
 
 ### Location
 Tests classes should be in the same library as the class they test. While they can be located in any folder, the convention is to create a **[Production Code] Testing** folder that would contain tests for the classes in **[Production Code]**. For example, tests for classes in a **Email** folder would be stored in **Email Testing**.
@@ -20,7 +20,7 @@ Object class | iorMock | Object reference | The object class
 All others | iirMock | Item reference | n/a
 
 #### Manually
-You can also manually create a test class. The class name must begin with an underscore and it must sub-class `omnistap.ogTAPSuper`. Otherwise, you can treat it however you'd like.
+You can also manually create a test class. The class must sub-class `omnistap.ogTAPSuper`. Otherwise, you can treat it however you'd like.
 
 ### Setup and teardown
 `omnistap.ogTAPSuper` has `$setup()` and `$teardown()` methods. `$setup()` is called before each test method is run, and `$teardown()` is called after each test method runs. These are ideal locations to set up mocks or other environment settings for your test. Keep in mind these run for each test method in the test class, so keep your setup and teardown methods quick.
