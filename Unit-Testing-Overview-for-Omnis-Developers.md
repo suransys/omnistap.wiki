@@ -10,12 +10,12 @@ The unit and integration tests offered by OmnisTAP are code. They can be played 
 ## What is a unit test?
 A unit test describes the behavior of a single method. It provides a method with a specific input, executes the method, and verifies the output of the method is correct. Together, this process is called an "assertion".
 
-Unit tests are designed to run quickly and focus on the smallest building blocks of your application. OmnisTAP enforces this design by automatically failing unit tests that take too long to execute.
+Unit tests are designed to run quickly and focus on the smallest building blocks of your application. OmnisTAP enforces this design by automatically failing unit tests that take more than 5 seconds to execute.
 
 ## Integration tests
 Like a unit test, an integration tests executes part of your application with a specific set of inputs and asserts the correct output is returned. However, the method(s) your integration test calls will call other methods in turn. Where a unit test is concerned with how one unit, or method, behaves, an integration test cares about how a whole group of methods work together.
 
-In OmnisTAP, an integration test is not failed for its execution time. Tests that make database or other network calls are considered integration tests as they test how your code behaves when it __integrates__ with the remote system.
+In OmnisTAP, an integration test is allowed 90 seconds to execute before it is failed for execution time. Tests that make database or other network calls are considered integration tests as they test how your code behaves when it __integrates__ with the remote system.
 
 ## Unit test example
 Consider a method to build a compound name for a person given constituent name parts.
