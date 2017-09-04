@@ -10,7 +10,7 @@ Every assertion allows for a description, noted as `pcDescription` in the list b
 
 ## Messages
 * `ioTAP.$diag(pcDescription)` generates diagnostic output beginning with `# [pcDescription]` 
-* `$cinst.$when(pcCondition)` generates diagnostic output beginning with `# When [pcCondition]` and also groups TAP output in the IDE OmnisTAP window 
+* `$cinst.$when(pcCondition)` generates diagnostic output beginning with `# When [pcCondition]` and groups TAP output in the IDE OmnisTAP window 
 
 ## Equality
 * `ioTAP.$is_char(pcHave,pcWant,pcDescription)` generates `ok` when `pcHave` is equal to `pcWant` as character strings
