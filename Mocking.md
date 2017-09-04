@@ -90,7 +90,7 @@ Use `$cinst.$mock()` on a subclass of `ogTAPSuper` to create an instantiate a 
 $cinst.$mock([item reference to a class to mock]) Returns [instance of the mocked class]
 ```
 
-If mocking an object, you will receive an object reference back from `$mock()`. If mocking a window you will receive an item reference to the window. In both instances, `$construct()` and `$destruct()` will be automatically overridden.
+If mocking an object, you will receive an object reference back from `$mock()`. If mocking a window, report, menu, toolbar, etc. you will receive an item reference to the window. In both instances, `$construct()` and `$destruct()` will be automatically overridden.
 
 When mocking a table class, use a slightly different syntax.
 ```
