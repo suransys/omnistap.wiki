@@ -116,11 +116,9 @@ Do $cinst.$mock($objects.ogTextUtils).$new() Returns uoText
 ```
 
 ## Mocking a task variable
-When needing to mock out a task variable such as toDatabaseServers, these are global variables shared amongst classes. So even if you need to access it from a mocked object/item reference, it would still need to be done in the current instance. Also, to preserve the before-mocked object, they need to be stored as well.
+When needing to mock out a task variable such as toDatabaseServers, these are global variables shared amongst classes. So even if you need to access it from a mocked object/item reference, it would still need to be done in the current instance. Storing a variable automatically replaces it with a mock. You can also store primitives like booleans, numbers, or strings.
 ```
-Do $cinst.$store(toDatabaseServers)
-Do $cinst.$mock($objects.ogDatabaseServers) Returns toDatabaseServers
- 
+Do $cinst.$store(toDatabaseServers) 
 Do toDatabaseServers.$mock("Your method").$expect/return([Your variables])
 ```
 
