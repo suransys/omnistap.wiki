@@ -41,3 +41,5 @@ You can override the `ioTAP` object on your test with a subclass that adds extra
 Do $objects.[your test method class].$new() Returns ioTAP
 ```
 
+## Customizing the display name for your tests
+You can control how a test class appears in the OmnisTAP window by overriding `$getDisplayName()` on your testing class.
