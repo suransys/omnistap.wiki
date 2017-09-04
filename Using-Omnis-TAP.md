@@ -1,7 +1,7 @@
 ## OmnisTAP window
 In the Omnis IDE, tests are access and run in the **OmnisTAP** window that is available under **TAP** -> **OmnisTAP**.
 
-[OmnisTAP Overview](https://github.com/suransys/omnistap/blob/master/images/omnistap_overview.png)
+![OmnisTAP Overview](https://github.com/suransys/omnistap/blob/master/images/omnistap_overview.png)
 
 In the top left of this window is a menu to select a library. Below are two lists and an output area. The left list shows all the test classes in the selected library sorted alphabetically. If the test class following the naming convention of a leading underscore, the test method will be displayed without the leading underscore so you see the names of your tested classes.
 
