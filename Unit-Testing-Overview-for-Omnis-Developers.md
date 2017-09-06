@@ -123,7 +123,7 @@ This is why integration tests are seen as "brittle". It's easy to break them wit
 In this example, we don't really care how the program determines if a person is deceased--the test on `$isDeceased()` does that. And we don't care how the `$excludePerson()` and `$includePerson()` methods work. What we really want to know is that this `$addPersonToEmail()` method puts the right people on the right list.
 
 ## Mocking
-What we need is a way to provide a #fixture" or "stub" for the `$isDeceased()` method without worrying about how that method is implemented. And, we need a way to know that the `$excludePerson()` or `$includePerson()` methods were called for the right people.
+What we need is a way to provide a "fixture" or "stub" for the `$isDeceased()` method without worrying about how that method is implemented. And, we need a way to know that the `$excludePerson()` or `$includePerson()` methods were called for the right people.
 
 OmnisTAP provides a feature to do exactly that, called "mocking". Mocking allow you to replace a method so that:
 * You can set its result to any fixture data you want
