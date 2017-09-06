@@ -9,6 +9,10 @@ Select a test class. The list to the right will show test methods in that class.
 
 Check one or more classes to run their tests. Click **Run Tests** to run all the selected tests. If the whole run passes, the output will be green. If one or more assertions fail, the output will be red.
 
+***
+**TIP:** When running tests in the IDE that use the mocker, consider closing the Studio Browser. The mocker creates and deletes a testing subclass. The Studio Browser, if open, will redraw when the class is added and again when its removed. This can slow down the test run significantly.
+***
+
 Test methods that pass completely will display the method and the total number of assertions. Click the method to expand it. Under a method assertions will be grouped using the `$cinst.$when()` statements in the test methods. Any assertions found before the first `$cinst.$when()` are under a **Default** group.
 
 Click a group to expand it and see the assertion descriptions.
