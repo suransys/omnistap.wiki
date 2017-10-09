@@ -94,9 +94,9 @@ Note that it's important to set this date in a fashion that's as close to the pr
 Decision methods, or glue code, require a completely different technique to test them. Remember, a unit test should test a **single method**. Consider a `loMailer.$addPersonToEmail()` method that flags people for an email blast from your application:
 ```omnis
 If lrPerson.$isDeceased()
-  Do $cinst.$excludePerson(lrPerson)
+  Do $cinst.$_excludePerson(lrPerson)
 Else
-  Do $cinst.$includePerson(lrPerson)
+  Do $cinst.$_includePerson(lrPerson)
 End if
 ```
 You could create two people records, one with a death date and one without, call this method, then check the excluded person list and included person list to ensure the right people are on the right list. This would be a perfectly valid test, but it would be an __integration__ test.
@@ -136,11 +136,11 @@ Here is how we might test the `$addPersonToEmail()` method:
 ```omnis
 Do $cinst.$mock($tables.tPerson,lrDeceasedPerson) ;; Get an instance of the person for mocking a deceased person
 Do lrDeceasedPerson.$mock("$isDeceased").$return(kTrue) ;; Set the next call to $isDeceased to return true
-Do loMailer.$mock("$excludePerson").$expect(lrDeceasedPerson) ;; Expect we'll add the person to the exclude list
+Do loMailer.$mock("$_excludePerson").$expect(lrDeceasedPerson) ;; Expect we'll add the person to the exclude list
 
 Do $cinst.$mock($tables.tPerson,lrAlivePerson) ;; Get an instance of the person for mocking an alive person
 Do lrAlivePerson.$mock("$isDeceased").$return(kFalse) ;; Set the next call to $isDeceased to return false
-Do loMailer.$mock("$includePerson").$expect(lrAlivePerson) ;; Expect we'll add the person to the include list
+Do loMailer.$mock("$_includePerson").$expect(lrAlivePerson) ;; Expect we'll add the person to the include list
 
 Do loMailer.$addPersonToEmail(lrDeceasedPerson) ;; Add the deceased person
 Do loMailer.$addPersonToEmail(lrAlivePerson) ;; Add the alive person
