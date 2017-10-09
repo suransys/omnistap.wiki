@@ -106,7 +106,7 @@ Here's how that integration test might look:
 Calculate lrDeceasedPerson.death_date as #D
 Calculate lrAlivePerson.death_date as #NULL
 
-Do llExcludeList.$add().$assignrow(lrDeceasedPerosn)
+Do llExcludeList.$add().$assignrow(lrDeceasedPerson)
 Do llIncludeList.$add().$assignrow(lrAlivePerson)
 
 Do loMailer.$addPersonToEmail(lrDeceasedPerson)
