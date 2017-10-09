@@ -93,10 +93,10 @@ Note that it's important to set this date in a fashion that's as close to the pr
 ## Testing decision methods
 Decision methods, or glue code, require a completely different technique to test them. Remember, a unit test should test a **single method**. Consider a `loMailer.$addPersonToEmail()` method that flags people for an email blast from your application:
 ```omnis
-If lrPerson.$isDeceased()
-  Do $cinst.$_excludePerson(lrPerson)
+If prPerson.$isDeceased()
+  Do $cinst.$_excludePerson(prPerson)
 Else
-  Do $cinst.$_includePerson(lrPerson)
+  Do $cinst.$_includePerson(prPerson)
 End if
 ```
 You could create two people records, one with a death date and one without, call this method, then check the excluded person list and included person list to ensure the right people are on the right list. This would be a perfectly valid test, but it would be an __integration__ test.
