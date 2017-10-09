@@ -70,10 +70,10 @@ In the `$buildFullName()` example, the input is a set of character values and th
 For accessor methods, however, the test's input and output can be a bit different. The input for an `$isDeceased()` method on a table class might be the values in a row or list. Its output would be a simple boolean. Assume `$isDeceased()` has this code:
 ```omnis
 If not(isclear($cinst.death_date))
-  Return kTrue
+  Quit method kTrue
 End if
 
-Return kFalse
+Quit method kFalse
 ```
 The test might look like this:
 ```omnis
