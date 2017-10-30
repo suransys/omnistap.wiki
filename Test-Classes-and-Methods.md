@@ -3,7 +3,10 @@
 OmnisTAP tests are stored in object classes that subclass `omnistap.ogTAPSuper`. Test classes are usually named with an underscore followed by the name of the class they test. For example, the test class for `wLogin` is `_wLogin`.
 
 ### Location
-Tests classes should be in the same library as the class they test. While they can be located in any folder, the convention is to create a **[Production Code] Testing** folder that would contain tests for the classes in **[Production Code]**. For example, tests for classes in a **Email** folder would be stored in **Email Testing**.
+Tests classes can either be in the same library as the class they test, or in a separate library. While they can be located in any folder, the convention is to create a **[Production Code] Testing** folder that would contain tests for the classes in **[Production Code]**. For example, tests for classes in a **Email** folder would be stored in **Email Testing**.
+
+#### Using a separate library for test classes
+By default, test classes are in the same library as production code. If you want your tests to be in a separate library, override the `$useSeparateTestLibrary` method in your `Startup_Task` and set it to return `kTrue`. This will cause the **Jump to Counterpart** command located below to create or load a test library for your production library and store tests there. This test library will located in the same directory as your production library and will be named `[production library name]_tests.lbs`.
 
 ### Creating
 #### Using **Jump to Counterpart**
