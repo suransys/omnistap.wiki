@@ -17,6 +17,7 @@
 - [Copying calls](#copying-calls)
 - [Adding context](#adding-context)
 - [Resetting the mock](#resetting-the-mock)
+- [Calling private methods](#calling-private-methods)
 
 <!-- tocstop -->
 
@@ -390,4 +391,20 @@ Do $cinst.$when("the tv is off")
 Do lorTV.$reset()
 Do ioTAP.$isclear(lorTV.$getSchedule("offline"),"The schedule is clear")
 Do $cinst.$assertMocks()
+```
+
+## Calling private methods
+While not technically mocking, OmnisTAP provides a convenience function to create a public forwarding method for calling a private method using `$insertForwardingMethod` on a test class:
+```
+Do $cinst.$insertForwardingMethod([instance with the private method],[private method name])
+```
+This produces a new public method with the same name and parameters as the private method.
+
+**Example**
+```
+Do $objects.oTree.$newref() Returns lorTreeRef
+Do $cinst.$insertForwardingMethod(lorTreeRef,"isTree")
+
+Do lorTreeRef.$isTree("spruce", "blue") Return lbActualValue
+; Do some tests on the lbActualValue
 ```
