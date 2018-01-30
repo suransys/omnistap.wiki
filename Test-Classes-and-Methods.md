@@ -55,4 +55,4 @@ $publicMethod | $u_publicMethod
 $_protectedMethod | $u_protectedMethod
 privateMethod | $u_privateMethod
 
-**NOTE:** It's difficult to invoke private methods from a test since they are two difference classes. Consider adopting the `$_protected()` convention outlined in [Suran's conventions](https://github.com/suransys/contributing#protected-methods-and-variables-in-omnis) for methods that should be invoked only on a class or its subclasses. 
+**NOTE:** It's difficult to invoke private methods from a test since they are two different classes. Consider adopting the `$_protected()` convention outlined in [Suran's conventions](https://github.com/suransys/contributing#protected-methods-and-variables-in-omnis) for methods that should be invoked only on a class or its subclasses. 
