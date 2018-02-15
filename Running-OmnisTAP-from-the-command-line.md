@@ -4,7 +4,7 @@ There are two commands available in OmnisTAP from the command-line.
 * `gettests [regexp]`
 * `runtests tap_output [regexp]`
 
-`gettests` will list all tests the are available in the library whose startup task subclasses `omnistap.kgTAPTask`. `runtests` will run these tests, saving output to `tap_output`. Both commands can limit the tests they see using an Omnis-compatible regular expression passed to `regexp`. If you need to pass additional parameters, such as a test database or host, use `.` as the `regexp` value to run all tests.
+`gettests` will list all tests that are available in the library whose startup task subclasses `omnistap.kgTAPTask`. `runtests` will run these tests, saving output to `tap_output`. Both commands can limit the tests they see using an Omnis-compatible regular expression passed to `regexp`. If you need to pass additional parameters, such as a test database or host, use `.` as the `regexp` value to run all tests.
 
 TAP output is saved as one file per test class under `[tap_output]/[test_method].tap`. You can evaluate this output using any [TAP-compatible consumer](https://testanything.org/consumers.html).
 
