@@ -8,6 +8,14 @@ Tests classes can either be in the same library as the class they test, or in a 
 #### Using a separate library for test classes
 By default, test classes are in the same library as production code. If you want your tests to be in a separate library, override the `$useSeparateTestLibrary` method in your `Startup_Task` and set it to return `kTrue`. This will cause the **Jump to Counterpart** command located below to create or load a test library for your production library and store tests there. This test library will located in the same directory as your production library and will be named `[production library name]_tests.lbs`.
 
+If you want to manually add a testing library, follow these steps:
+
+1. Create a library in the same directory as your production library named `[production library name]_tests.lbs`
+1. Set the `Startup_Task` to subclass `omnistap.kgTAPTask`
+1. Override `$useSeparateTestLibrary` and set it to return `kTrue`
+
+You can then use the **Jump to Counterpart** command to open tests in your testing library and run those tests [from the command line](https://github.com/suransys/omnistap/wiki/Running-OmnisTAP-from-the-command-line).
+
 ### Creating
 #### Using **Jump to Counterpart**
 The easiest way to create a test class is to open a class or method editor for the class you wish to test, then choose **Jump to Counterpart** from the **TAP** menu. This command will open the test class for the active production class and, if the test class doesn't yet exist, automatically create it. You can then use **Jump to Counterpart** to switch between the production code and its test class.
