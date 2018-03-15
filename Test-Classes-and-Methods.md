@@ -16,6 +16,8 @@ If you want to manually add a testing library, follow these steps:
 
 You can then use the **Jump to Counterpart** command to open tests in your testing library and run those tests [from the command line](https://github.com/suransys/omnistap/wiki/Running-OmnisTAP-from-the-command-line).
 
+Note that for **Jump to Counterpart** to function properly, the `Startup_Task` for the test library should be instantiated (opened).
+
 ### Creating
 #### Using **Jump to Counterpart**
 The easiest way to create a test class is to open a class or method editor for the class you wish to test, then choose **Jump to Counterpart** from the **TAP** menu. This command will open the test class for the active production class and, if the test class doesn't yet exist, automatically create it. You can then use **Jump to Counterpart** to switch between the production code and its test class.
