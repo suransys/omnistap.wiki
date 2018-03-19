@@ -18,3 +18,21 @@ SET OMNIS_TEST_TIMING_MULTIPLIER=2.0
 ```
 
 When running from the CLI the startup and shutdown methods are available to bootstrap a test environment. Add a test class to your library that subclasses `omnistap.ogTAPStartupShutdown`. Override `$startup()` to run code at the start of the run, and `$shutdown()` to run code at the end of the run.
+
+## Diagnostics
+When running from the command line, OmnisTAP will write a number of csv files to a `diagnostics` directory in the `tap_output` directory. These files are:
+
+* coverage.csv
+* profile.csv
+* test_types.csv
+* timings.csv
+
+**coverage.csv** tracks [code coverage](https://en.wikipedia.org/wiki/Code_coverage) during the test run. Coverage is measured at the method, or functional, level. Method execution is tracked using Omnis' `$collectperformancedata` feature. Because this feature tracks method calls, not individual lines of code, there may be execution branches in your methods that are not evaluated even though the method is considered "covered". Methods from OmnisCLI and OmnisTAP are excluded from this coverage measurement.
+
+**profile.csv** outputs the raw profiling performance data for all methods that were executed at least once during the test run, including those in OmnisCLI and OmnisTAP. See the Omnis [Programming manual](http://omnis.net/documentation/programming/index.jsp) under Chapter 4 -> Method Performance -> Collecting Performance Data for details on this data. This output can be helpful for identifying performance issues in your application and optimizing them.
+
+**test_types.csv** reports the number of unit and integration tests run. This output can help ensure your test suite follows Martin Fowler's [Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html) concept. 
+
+**timings.csv** reports how long each test took to run, sorted in descending order by time. Use this output to identify slow tests for optimization.
+
+These diagnostics are reported as CSV files to allow easy parsing and analysis from run to run.
