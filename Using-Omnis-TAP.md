@@ -31,4 +31,4 @@ command-option-z | ctrl-alt-z | Open OmnisTAP | Anywhere | None
 command-r | ctrl-r | Run the tests selected in the OmnisTAP window | Anywhere | The OmnisTAP window is open and one or more tests are checked
 command-shift-d | ctrl-shift-d | Opens a method editor for the selected test class | The OmnisTAP window | A test class is selected
 command-shift-r | ctrl-shift-r | Runs all tests for the current test class | A method editor for a test class | None
-command-shift-j | ctrl-shift-j | Jumps to the counterpart for a class and its test | A method or class editor | From a production class, none; from a test class it must be named _[production class] and [production class] exists
+command-shift-j | ctrl-shift-j | Jumps to the counterpart for a class and its test | A method or class editor | From a production class, none; from a test class it must be named _[production class] and [production class] exists; under Omnis Studio 8.1.5 and later an attempt will be made to jump to a specific corresponding method if the OmnisTAP naming conventions are followed
