@@ -6,6 +6,7 @@
 - [Example](#example)
 - [Getting a mocked object instead of an object reference](#getting-a-mocked-object-instead-of-an-object-reference)
 - [Mocking a task variable](#mocking-a-task-variable)
+- [Mocking table classes](#mocking-table-classes)
 - [Mocking a method](#mocking-a-method)
 - [Mocking a method on a window object](#mocking-a-method-on-a-window-object)
 - [Expecting parameters](#expecting-parameters)
@@ -121,6 +122,7 @@ $cinst.$mock([item reference to a class to mock]) Returns [instance of the mocke
 
 If mocking an object, you will receive an object reference back from `$mock()`. If mocking a window, report, menu, toolbar, etc. you will receive an item reference to the window. In both instances, `$construct()` and `$destruct()` will be automatically overridden.
 
+## Mocking Table Classes
 When mocking a table class, use a slightly different syntax.
 ```
 $cinst.$mock([item reference to a table class to mock],[field reference to a row or list to hold the mock])
