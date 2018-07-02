@@ -16,6 +16,8 @@
 - [Call count](#call-count)
 - [Specific calls](#specific-calls)
 - [Copying calls](#copying-calls)
+- [Twice and Times](#twice-and-times)
+- [Explaining why you expect calls](#explaining-why-you-expect-calls)
 - [Adding context](#adding-context)
 - [Resetting the mock](#resetting-the-mock)
 - [Calling private methods](#calling-private-methods)
@@ -314,8 +316,50 @@ Do lorGreeter.$mock("$_nod").$expect("person").$return_char("Hey.")
 Do lorGreeter.$mock("$_nod").$call(2).$copy(1).$return_char("Sup.")
 ```
 
-Explaining why you expect calls
+## Twice and times
+OmnisTAP provides two convenience methods for copying mocks. If you expect a mocked method to be called twice, add `$twice()` to the end of the mock.
 
+**Example**
+```
+Do lorGreeter.$mock("$_nod").$expect("person").$return_char("Hey.").$twice()
+```
+
+This is equivalent to writing:
+```
+Do lorGreeter.$mock("$_nod").$expect("person").$return_char("Hey.")
+Do lorGreeter.$mock("$_nod").$call(2).$copy(1)
+```
+
+If you need to copy a mock more than twice, use the `$times([calls])` method. Pass the total number of times the mock should be expected:
+
+**Example**
+```
+Do lorGreeter.$mock("$_nod").$expect("friend").$return_char("Hi!").$times(3)
+```
+
+This is equivalent to writing:
+```
+Do lorGreeter.$mock("$_nod").$expect("friend").$return_char("Hi!").$times(3)
+Do lorGreeter.$mock("$_nod").$call(2).$copy(1)
+Do lorGreeter.$mock("$_nod").$call(3).$copy(1)
+```
+
+Both `$twice()` and `$times([calls])` will copy the current call's expectation and return value. So this code:
+
+```
+Do lorGreeter.$mock("$_nod").$expect("person").$return_char("Hey.")
+Do lorGreeter.$mock("$_nod").$call(2).$copy(1).$return_char("Sup.").$twice()
+```
+
+Is the same as this code:
+
+```
+Do lorGreeter.$mock("$_nod").$expect("person").$return_char("Hey.")
+Do lorGreeter.$mock("$_nod").$call(2).$copy(1).$return_char("Sup.")
+Do lorGreeter.$mock("$_nod").$call(3).$copy(2)
+```
+
+## Explaining why you expect calls
 Mocking makes it clear *what* you expect the code to do. But you can also note *why* it should have that behavior using `$because()`.
 ```
 Do [mocked instance].$mock("[method name"]).[$expect()|$callcount()].$because("reason")
