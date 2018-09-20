@@ -140,12 +140,14 @@ Do $cinst.$mock($objects.tgGreeter,lrGreeter)
 ```
 
 ## Getting a mocked object instead of an object reference
-By default mocking an object will give you an object reference to an instance of the mocked object. If, however, you need a plain object you can get one by calling `$new()` on the object ref.
+By default mocking an object will give you an object reference to an instance of the mocked object. If, however, you need a plain object you can get one by calling `$new([object])` on the object ref.
 ```
-Do $cinst.$mock($objects.ogGreeter).$new() Returns loGreeter
+Do $cinst.$mock($objects.ogGreeter).$new(loGreeter)
 ```
 
 Use this object exactly as you would the object instance. This is particularly handy for mocking utility objects.
+
+Note that you need to pass the object variable by reference to `$new()`. This allows the mocker to get a persistent reference to the object since we can avoid copying it to a returned variable.
 
 **Example**
 ```
