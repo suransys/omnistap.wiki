@@ -22,8 +22,6 @@ Note that for **Jump to Counterpart** to function properly, the `Startup_Task` f
 #### Using **Jump to Counterpart**
 The easiest way to create a test class is to open a class or method editor for the class you wish to test, then choose **Jump to Counterpart** from the **TAP** menu. This command will open the test class for the active production class and, if the test class doesn't yet exist, automatically create it. You can then use **Jump to Counterpart** to switch between the production code and its test class.
 
-**NOTE:** Due to limitations in Omnis Studio, OmnisTAP cannot jump to the direct counterpart method only its overall class.
-
 Test classes created by **Jump to Counterpart** follow the naming and location conventions outlined above. They also create a standard mock of the production class in an overridden `$setup()` method. The mock will be defined as an instance variable thusly:
 
 Class type being tested | Mock variable name | Type | Subtype
@@ -31,6 +29,8 @@ Class type being tested | Mock variable name | Type | Subtype
 Table class | irMock | Row | The table class
 Object class | iorMock | Object reference | The object class
 All others | iirMock | Item reference | n/a
+
+Assuming you use the naming convention defined below for test methods, **Jump to Counterpart** will alternate between the production method and its test method.
 
 #### Manually
 You can also manually create a test class. The class must sub-class `omnistap.ogTAPSuper`. Otherwise, you can treat it however you'd like.
