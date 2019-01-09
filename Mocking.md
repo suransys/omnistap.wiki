@@ -136,7 +136,7 @@ The mocked instance will be automatically destroyed at the end of the test.
 
 **Example**
 ```
-Do $cinst.$mock($objects.tgGreeter,lrGreeter)
+Do $cinst.$mock($tables.tgGreeter,lrGreeter)
 ```
 
 ## Getting a mocked object instead of an object reference
