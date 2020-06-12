@@ -17,6 +17,7 @@
 - [Specific calls](#specific-calls)
 - [Copying calls](#copying-calls)
 - [Twice and Times](#twice-and-times)
+- [Always](#always)
 - [Explaining why you expect calls](#explaining-why-you-expect-calls)
 - [Adding context](#adding-context)
 - [Resetting the mock](#resetting-the-mock)
@@ -359,6 +360,25 @@ Is the same as this code:
 Do lorGreeter.$mock("$_nod").$expect("person").$return_char("Hey.")
 Do lorGreeter.$mock("$_nod").$call(2).$copy(1).$return_char("Sup.")
 Do lorGreeter.$mock("$_nod").$call(3).$copy(2)
+```
+
+## Always returning the same value
+By default, OmnisTAP assumes every call to a mocked method will be expected in by your test code. This ensures the method is called no fewer and no more times than expected, thereby asserting correct behavior.
+
+However, you may not care how many times a method is called, but instead need to mock the method to always return fixture data. This is especially valuable when testing looping or branching code that calls another method to get the application's state.
+
+In this example, OmnisTAP provides the `$always()` feature to return the same data no matter how many times the code is called.
+```
+Do [mocked instance].$mock("[method name"]).$return[_datatype]([return value]).$always()
+```
+
+When `$always()` is used, asserting mocks does not evaluate expected calls to that method.
+
+**Example**
+```
+Do $cinst.$when("Read-only")
+Do iorMock.$mock("$isReadOnly").$return(kTrue).$always()
+#Add tests for read-only conditions
 ```
 
 ## Explaining why you expect calls
