@@ -17,7 +17,7 @@
 - [Specific calls](#specific-calls)
 - [Copying calls](#copying-calls)
 - [Twice and Times](#twice-and-times)
-- [Always](#always)
+- [Always returning the same value](#Always-returning-the-same-value)
 - [Explaining why you expect calls](#explaining-why-you-expect-calls)
 - [Adding context](#adding-context)
 - [Resetting the mock](#resetting-the-mock)
